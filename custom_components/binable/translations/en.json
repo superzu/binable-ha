@@ -61,44 +61,86 @@
       "paper": {
         "name": "Paper"
       },
+      "paper_days": {
+        "name": "Paper – days"
+      },
       "bio": {
         "name": "Organic waste"
+      },
+      "bio_days": {
+        "name": "Organic waste – days"
       },
       "residual_waste": {
         "name": "Residual waste"
       },
+      "residual_waste_days": {
+        "name": "Residual waste – days"
+      },
       "residual_waste_less_frequent": {
         "name": "Residual waste (long interval)"
+      },
+      "residual_waste_less_frequent_days": {
+        "name": "Residual waste (long interval) – days"
       },
       "residual_waste_container": {
         "name": "Residual waste (container)"
       },
+      "residual_waste_container_days": {
+        "name": "Residual waste (container) – days"
+      },
       "residual_waste_container_less_frequent": {
         "name": "Residual waste (container, long interval)"
+      },
+      "residual_waste_container_less_frequent_days": {
+        "name": "Residual waste (container, long interval) – days"
       },
       "reusable_materials": {
         "name": "Recyclables"
       },
+      "reusable_materials_days": {
+        "name": "Recyclables – days"
+      },
       "glass_container": {
         "name": "Glass"
+      },
+      "glass_container_days": {
+        "name": "Glass – days"
       },
       "collection_station": {
         "name": "Collection station"
       },
+      "collection_station_days": {
+        "name": "Collection station – days"
+      },
       "christmas_tree": {
         "name": "Christmas trees"
+      },
+      "christmas_tree_days": {
+        "name": "Christmas trees – days"
       },
       "toxic": {
         "name": "Hazardous waste"
       },
+      "toxic_days": {
+        "name": "Hazardous waste – days"
+      },
       "diaper": {
         "name": "Diapers"
+      },
+      "diaper_days": {
+        "name": "Diapers – days"
       },
       "hedge_tree_trimming": {
         "name": "Garden waste"
       },
+      "hedge_tree_trimming_days": {
+        "name": "Garden waste – days"
+      },
       "flea_market": {
         "name": "Bulky waste / flea market"
+      },
+      "flea_market_days": {
+        "name": "Bulky waste / flea market – days"
       },
       "next_collection": {
         "name": "Next collection"

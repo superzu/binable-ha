@@ -61,44 +61,86 @@
       "paper": {
         "name": "Carta e cartone"
       },
+      "paper_days": {
+        "name": "Carta e cartone – giorni"
+      },
       "bio": {
         "name": "Organico"
+      },
+      "bio_days": {
+        "name": "Organico – giorni"
       },
       "residual_waste": {
         "name": "Indifferenziato"
       },
+      "residual_waste_days": {
+        "name": "Indifferenziato – giorni"
+      },
       "residual_waste_less_frequent": {
         "name": "Indifferenziato (intervallo lungo)"
+      },
+      "residual_waste_less_frequent_days": {
+        "name": "Indifferenziato (intervallo lungo) – giorni"
       },
       "residual_waste_container": {
         "name": "Indifferenziato (cassonetto)"
       },
+      "residual_waste_container_days": {
+        "name": "Indifferenziato (cassonetto) – giorni"
+      },
       "residual_waste_container_less_frequent": {
         "name": "Indifferenziato (cassonetto, intervallo lungo)"
+      },
+      "residual_waste_container_less_frequent_days": {
+        "name": "Indifferenziato (cassonetto, intervallo lungo) – giorni"
       },
       "reusable_materials": {
         "name": "Plastica / multimateriale"
       },
+      "reusable_materials_days": {
+        "name": "Plastica / multimateriale – giorni"
+      },
       "glass_container": {
         "name": "Vetro"
+      },
+      "glass_container_days": {
+        "name": "Vetro – giorni"
       },
       "collection_station": {
         "name": "Ecocentro / punto di raccolta"
       },
+      "collection_station_days": {
+        "name": "Ecocentro / punto di raccolta – giorni"
+      },
       "christmas_tree": {
         "name": "Alberi di Natale"
+      },
+      "christmas_tree_days": {
+        "name": "Alberi di Natale – giorni"
       },
       "toxic": {
         "name": "Rifiuti pericolosi"
       },
+      "toxic_days": {
+        "name": "Rifiuti pericolosi – giorni"
+      },
       "diaper": {
         "name": "Pannolini"
+      },
+      "diaper_days": {
+        "name": "Pannolini – giorni"
       },
       "hedge_tree_trimming": {
         "name": "Sfalci e potature"
       },
+      "hedge_tree_trimming_days": {
+        "name": "Sfalci e potature – giorni"
+      },
       "flea_market": {
         "name": "Ingombranti / mercatino"
+      },
+      "flea_market_days": {
+        "name": "Ingombranti / mercatino – giorni"
       },
       "next_collection": {
         "name": "Prossima raccolta"
