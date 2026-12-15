@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Collection address",
+        "description": "Before continuing, **check on [binable.app]({site_url})** that your address is covered: enter your street and house number on the site and make sure collection dates are shown.\n\nThe **API key is optional** but recommended: without a key the request limit is very low. You can create one for free at [{key_url}]({key_url}).",
+        "data": {
+          "street": "Street",
+          "house_number": "House number",
+          "zip": "Postal code",
+          "city": "City",
+          "country": "Country",
+          "api_key": "API key (optional)"
+        },
+        "data_description": {
+          "street": "Street name as you type it on binable.app.",
+          "api_key": "Leave empty to use anonymous access."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Invalid API key",
+        "description": "binable rejected the API key. Enter a new one (create it at [{key_url}]({key_url})) or leave empty for anonymous access.",
+        "data": {
+          "api_key": "API key (optional)"
+        }
+      }
+    },
+    "error": {
+      "address_not_covered": "No collection dates for this address. Check on binable.app that it is covered and that street, number, postal code and city match the site.",
+      "invalid_auth": "Invalid API key.",
+      "rate_limited": "Too many requests to binable. Try again later or enter an API key.",
+      "cannot_connect": "Unable to reach binable.app.",
+      "unknown": "Unexpected error, check the log."
+    },
+    "abort": {
+      "already_configured": "This address is already configured.",
+      "reauth_successful": "API key updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "binable options",
+        "description": "Optional API key ([create one here]({key_url})) and update interval. Dates rarely change: 6 hours is plenty.",
+        "data": {
+          "api_key": "API key (optional)",
+          "scan_interval_hours": "Update every"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid API key.",
+      "address_not_covered": "No dates for this address.",
+      "rate_limited": "Too many requests, try later.",
+      "cannot_connect": "Unable to reach binable.app.",
+      "unknown": "Unexpected error."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "paper": {
+        "name": "Paper"
+      },
+      "bio": {
+        "name": "Organic waste"
+      },
+      "residual_waste": {
+        "name": "Residual waste"
+      },
+      "residual_waste_less_frequent": {
+        "name": "Residual waste (long interval)"
+      },
+      "residual_waste_container": {
+        "name": "Residual waste (container)"
+      },
+      "residual_waste_container_less_frequent": {
+        "name": "Residual waste (container, long interval)"
+      },
+      "reusable_materials": {
+        "name": "Recyclables"
+      },
+      "glass_container": {
+        "name": "Glass"
+      },
+      "collection_station": {
+        "name": "Collection station"
+      },
+      "christmas_tree": {
+        "name": "Christmas trees"
+      },
+      "toxic": {
+        "name": "Hazardous waste"
+      },
+      "diaper": {
+        "name": "Diapers"
+      },
+      "hedge_tree_trimming": {
+        "name": "Garden waste"
+      },
+      "flea_market": {
+        "name": "Bulky waste / flea market"
+      },
+      "next_collection": {
+        "name": "Next collection"
+      },
+      "today": {
+        "name": "Collection today"
+      },
+      "tomorrow": {
+        "name": "Collection tomorrow"
+      }
+    },
+    "calendar": {
+      "collections": {
+        "name": "Collections"
+      }
+    }
+  }
+}
