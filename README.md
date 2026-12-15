@@ -38,6 +38,7 @@ Un dispositivo per indirizzo (modello = nome del gestore, es. *Consorzio Chieres
 | Entità | Tipo | Stato e attributi |
 |---|---|---|
 | Carta e cartone, Organico, Indifferenziato, Plastica / multimateriale, Vetro… | sensore data | Prossima raccolta di quel tipo. Attributi: `days_until`, `upcoming` (elenco date), `waste_type`. Vengono creati solo i tipi presenti per il tuo indirizzo, anche se compaiono in seguito (es. alberi di Natale) |
+| Carta e cartone – giorni, Organico – giorni… | sensore numerico (d) | Giorni mancanti alla prossima raccolta di quel tipo (0 = oggi, 1 = domani). Attributo `next` con la data. Comodo per grafici, card e condizioni `numeric_state` |
 | Prossima raccolta | sensore data | Prima raccolta in calendario. Attributi: `days_until`, `waste_types`, `waste_names` |
 | Raccolta oggi / Raccolta domani | sensore testo | Es. `Organico, Vetro` oppure `Nessuna`. Attributi: `waste_types`, `count` |
 | Raccolte | calendario | Un evento di un giorno intero per ogni raccolta |
@@ -91,6 +92,6 @@ Segnalazioni su indirizzi non coperti o date sbagliate vanno fatte a binable:
 Waste collection calendar for Home Assistant, powered by the public [binable.app](https://binable.app) API.
 First check on binable.app that your address is covered, optionally create a free API key
 ([binable.app/en/key/create](https://binable.app/en/key/create)), then add this repository to HACS as a custom
-repository (category: Integration) and configure it from the UI with your address. You get one date sensor per
+repository (category: Integration) and configure it from the UI with your address. You get one date sensor and one days-until sensor per
 waste type, a *next collection* sensor, *today* / *tomorrow* text sensors and a calendar entity. Updates every 6 hours
 by default; the last valid data is kept if the API is unreachable or rate-limited. Not affiliated with binable.
