@@ -75,7 +75,11 @@ async def test_sensors(hass, aioclient_mock):
     assert nxt.state == "2026-12-15" and nxt.attributes["waste_names"] == ["Organico"]
     # tipi senza date non creano sensori
     assert not any("vetro" in i for i in ids)
-    assert len(ids) == 6
+    assert len(ids) == 9
+    days = hass.states.get("sensor.andezeno_164_chieri_indifferenziato_giorni")
+    assert days.state == "3" and days.attributes["next"] == "2026-12-18"
+    assert days.attributes["unit_of_measurement"] == "d"
+    assert hass.states.get("sensor.andezeno_164_chieri_organico_giorni").state == "0"
 
 
 async def test_midnight_rollover(hass, aioclient_mock, freezer):
@@ -86,6 +90,7 @@ async def test_midnight_rollover(hass, aioclient_mock, freezer):
     await hass.async_block_till_done()
     assert hass.states.get("sensor.andezeno_164_chieri_raccolta_domani").state == "Indifferenziato"
     assert hass.states.get("sensor.andezeno_164_chieri_organico").state == "2026-12-22"
+    assert hass.states.get("sensor.andezeno_164_chieri_indifferenziato_giorni").state == "1"
 
 
 async def test_calendar(hass, aioclient_mock, hass_client):
