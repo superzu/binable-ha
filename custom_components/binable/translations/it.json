@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Indirizzo di raccolta",
+        "description": "Prima di continuare **verifica su [binable.app]({site_url})** che il tuo indirizzo sia coperto: inserisci via e civico sul sito e controlla che compaiano le date di raccolta.\n\nLa **chiave API è facoltativa** ma consigliata: senza chiave il numero di richieste consentite è molto basso. Puoi crearne una gratis su [{key_url}]({key_url}).",
+        "data": {
+          "street": "Via",
+          "house_number": "Numero civico",
+          "zip": "CAP",
+          "city": "Comune",
+          "country": "Paese",
+          "api_key": "Chiave API (facoltativa)"
+        },
+        "data_description": {
+          "street": "Solo il nome, come lo scrivi su binable.app (es. Andezeno).",
+          "api_key": "Lascia vuoto per usare l'accesso anonimo."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Chiave API non valida",
+        "description": "binable ha rifiutato la chiave API. Inseriscine una nuova (creala su [{key_url}]({key_url})) oppure lascia vuoto per l'accesso anonimo.",
+        "data": {
+          "api_key": "Chiave API (facoltativa)"
+        }
+      }
+    },
+    "error": {
+      "address_not_covered": "Nessuna data di raccolta per questo indirizzo. Verifica su binable.app che sia coperto e che via, civico, CAP e comune siano scritti come sul sito.",
+      "invalid_auth": "Chiave API non valida.",
+      "rate_limited": "Troppe richieste a binable. Riprova più tardi oppure inserisci una chiave API.",
+      "cannot_connect": "Impossibile contattare binable.app.",
+      "unknown": "Errore inatteso, controlla il log."
+    },
+    "abort": {
+      "already_configured": "Questo indirizzo è già configurato.",
+      "reauth_successful": "Chiave aggiornata."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni binable",
+        "description": "Chiave API facoltativa ([creala qui]({key_url})) e frequenza di aggiornamento. Le date cambiano di rado: 6 ore sono più che sufficienti.",
+        "data": {
+          "api_key": "Chiave API (facoltativa)",
+          "scan_interval_hours": "Aggiorna ogni"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Chiave API non valida.",
+      "address_not_covered": "Nessuna data per questo indirizzo.",
+      "rate_limited": "Troppe richieste, riprova più tardi.",
+      "cannot_connect": "Impossibile contattare binable.app.",
+      "unknown": "Errore inatteso."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "paper": {
+        "name": "Carta e cartone"
+      },
+      "bio": {
+        "name": "Organico"
+      },
+      "residual_waste": {
+        "name": "Indifferenziato"
+      },
+      "residual_waste_less_frequent": {
+        "name": "Indifferenziato (intervallo lungo)"
+      },
+      "residual_waste_container": {
+        "name": "Indifferenziato (cassonetto)"
+      },
+      "residual_waste_container_less_frequent": {
+        "name": "Indifferenziato (cassonetto, intervallo lungo)"
+      },
+      "reusable_materials": {
+        "name": "Plastica / multimateriale"
+      },
+      "glass_container": {
+        "name": "Vetro"
+      },
+      "collection_station": {
+        "name": "Ecocentro / punto di raccolta"
+      },
+      "christmas_tree": {
+        "name": "Alberi di Natale"
+      },
+      "toxic": {
+        "name": "Rifiuti pericolosi"
+      },
+      "diaper": {
+        "name": "Pannolini"
+      },
+      "hedge_tree_trimming": {
+        "name": "Sfalci e potature"
+      },
+      "flea_market": {
+        "name": "Ingombranti / mercatino"
+      },
+      "next_collection": {
+        "name": "Prossima raccolta"
+      },
+      "today": {
+        "name": "Raccolta oggi"
+      },
+      "tomorrow": {
+        "name": "Raccolta domani"
+      }
+    },
+    "calendar": {
+      "collections": {
+        "name": "Raccolte"
+      }
+    }
+  }
+}
