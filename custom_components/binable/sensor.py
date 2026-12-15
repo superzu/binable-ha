@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
+from homeassistant.const import UnitOfTime
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -30,7 +31,10 @@ async def async_setup_entry(
         new = [t for t in (coordinator.data.collections if coordinator.data else {}) if t not in known]
         if new:
             known.update(new)
-            async_add_entities(BinableWasteSensor(coordinator, t) for t in new)
+            async_add_entities(
+                [BinableWasteSensor(coordinator, t) for t in new]
+                + [BinableDaysSensor(coordinator, t) for t in new]
+            )
 
     async_add_entities(
         [
@@ -75,6 +79,32 @@ class BinableWasteSensor(BinableEntity, SensorEntity):
             "days_until": (upcoming[0] - today).days if upcoming else None,
             "upcoming": [d.isoformat() for d in upcoming],
         }
+
+
+class BinableDaysSensor(BinableWasteSensor):
+    """Giorni mancanti alla prossima raccolta di un tipo di rifiuto (0 = oggi)."""
+
+    _attr_device_class = None
+    _attr_native_unit_of_measurement = UnitOfTime.DAYS
+    _attr_suggested_display_precision = 0
+
+    def __init__(self, coordinator: BinableCoordinator, waste_type: str) -> None:
+        super().__init__(coordinator, waste_type)
+        self._attr_unique_id = f"{self._attr_unique_id}_days"
+        if waste_type in WASTE_TYPES:
+            self._attr_translation_key = f"{translation_key(waste_type)}_days"
+        else:
+            self._attr_name = f"{waste_type} days"
+
+    @property
+    def native_value(self) -> int | None:  # type: ignore[override]
+        next_date = self.coordinator.data.next_date(self.waste_type, self.today())
+        return (next_date - self.today()).days if next_date else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        next_date = self.coordinator.data.next_date(self.waste_type, self.today())
+        return {"waste_type": self.waste_type, "next": next_date.isoformat() if next_date else None}
 
 
 class BinableNextSensor(BinableEntity, SensorEntity):
