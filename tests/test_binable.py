@@ -78,7 +78,7 @@ async def test_sensors(hass, aioclient_mock):
     assert len(ids) == 9
     days = hass.states.get("sensor.andezeno_164_chieri_indifferenziato_giorni")
     assert days.state == "3" and days.attributes["next"] == "2026-12-18"
-    assert days.attributes["unit_of_measurement"] == "d"
+    assert "unit_of_measurement" not in days.attributes
     assert hass.states.get("sensor.andezeno_164_chieri_organico_giorni").state == "0"
 
 
