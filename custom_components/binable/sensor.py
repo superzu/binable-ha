@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
-from homeassistant.const import UnitOfTime
+from homeassistant.components.sensor import SensorStateClass
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -85,7 +85,7 @@ class BinableDaysSensor(BinableWasteSensor):
     """Giorni mancanti alla prossima raccolta di un tipo di rifiuto (0 = oggi)."""
 
     _attr_device_class = None
-    _attr_native_unit_of_measurement = UnitOfTime.DAYS
+    _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_suggested_display_precision = 0
 
     def __init__(self, coordinator: BinableCoordinator, waste_type: str) -> None:
