@@ -38,7 +38,7 @@ Un dispositivo per indirizzo (modello = nome del gestore, es. *Consorzio Chieres
 | Entità | Tipo | Stato e attributi |
 |---|---|---|
 | Carta e cartone, Organico, Indifferenziato, Plastica / multimateriale, Vetro… | sensore data | Prossima raccolta di quel tipo. Attributi: `days_until`, `upcoming` (elenco date), `waste_type`. Vengono creati solo i tipi presenti per il tuo indirizzo, anche se compaiono in seguito (es. alberi di Natale) |
-| Carta e cartone – giorni, Organico – giorni… | sensore numerico (d) | Giorni mancanti alla prossima raccolta di quel tipo (0 = oggi, 1 = domani). Attributo `next` con la data. Comodo per grafici, card e condizioni `numeric_state` |
+| Carta e cartone – giorni, Organico – giorni… | sensore numerico | Giorni mancanti alla prossima raccolta di quel tipo (0 = oggi, 1 = domani). Attributo `next` con la data. Comodo per grafici, card e condizioni `numeric_state` |
 | Prossima raccolta | sensore data | Prima raccolta in calendario. Attributi: `days_until`, `waste_types`, `waste_names` |
 | Raccolta oggi / Raccolta domani | sensore testo | Es. `Organico, Vetro` oppure `Nessuna`. Attributi: `waste_types`, `count` |
 | Raccolte | calendario | Un evento di un giorno intero per ogni raccolta |
